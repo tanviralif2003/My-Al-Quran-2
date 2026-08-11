@@ -1,100 +1,301 @@
 <!DOCTYPE html>
-<html>
+<html lang="bn">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
-    <title>Al Quran</title>
-    <style>
-        body { font-family: Arial, sans-serif; background-color: #f4f6f9; margin: 0; padding: 0; }
-        .header { background-color: #0f766e; color: white; text-align: center; padding: 20px; font-size: 24px; font-weight: bold; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
-        .container { padding: 15px; }
-        .surah-card { background: white; padding: 15px; margin-bottom: 10px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
-        .surah-name { font-size: 18px; font-weight: bold; color: #333; }
-        .surah-arabic { font-size: 20px; color: #0f766e; font-weight: bold; }
-        .popup { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; z-index: 100; overflow-y: auto; }
-        .popup-header { background: #0f766e; color: white; padding: 15px; font-size: 20px; display: flex; justify-content: space-between; align-items: center; }
-        .close-btn { background: none; border: none; color: white; font-size: 24px; cursor: pointer; }
-        .verse-box { padding: 15px; border-bottom: 1px solid #eee; background: #fff; }
-        .arabic-text { text-align: right; font-size: 24px; color: #222; margin-bottom: 10px; line-height: 1.8; }
-        .bangla-text { text-align: left; font-size: 16px; color: #555; }
-        .audio-player { width: 100%; margin-top: 10px; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>আল কুরআন</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f4f6f9;
+    color:#222;
+}
+.header{
+    background:#0f766e;
+    color:white;
+    text-align:center;
+    padding:18px;
+    font-size:24px;
+    font-weight:bold;
+}
+.container{padding:12px}
+.status{
+    text-align:center;
+    padding:20px;
+    color:#666;
+}
+.surah-card{
+    background:white;
+    padding:15px;
+    margin-bottom:10px;
+    border-radius:10px;
+    box-shadow:0 2px 5px rgba(0,0,0,.08);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+.surah-card:active{background:#e6fffb}
+.surah-name{
+    font-size:18px;
+    font-weight:bold;
+}
+.surah-info{
+    color:#777;
+    font-size:13px;
+    margin-top:5px;
+}
+.surah-arabic{
+    font-size:22px;
+    color:#0f766e;
+    font-weight:bold;
+}
+.popup{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:white;
+    z-index:100;
+    overflow-y:auto;
+}
+.popup-header{
+    position:sticky;
+    top:0;
+    background:#0f766e;
+    color:white;
+    padding:14px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:20px;
+    z-index:10;
+}
+.close-btn{
+    background:none;
+    border:0;
+    color:white;
+    font-size:25px;
+}
+.audio-box{
+    padding:12px;
+    background:#e2e8f0;
+    position:sticky;
+    top:55px;
+    z-index:5;
+}
+.audio-player{width:100%}
+.verse-box{
+    padding:18px 15px;
+    border-bottom:1px solid #eee;
+}
+.arabic-text{
+    direction:rtl;
+    text-align:right;
+    font-size:25px;
+    line-height:2;
+    margin-bottom:12px;
+}
+.bangla-text{
+    font-size:17px;
+    line-height:1.8;
+    color:#555;
+}
+.error{
+    text-align:center;
+    padding:25px;
+    color:#b91c1c;
+}
+.retry{
+    background:#0f766e;
+    color:white;
+    border:0;
+    padding:10px 20px;
+    border-radius:7px;
+    margin-top:10px;
+}
+</style>
 </head>
+
 <body>
 
-    <div class="header">📖 আল কুরআন</div>
-    <div class="container" id="surah-list">
-        <p style="text-align:center;">সূরা তালিকা লোড হচ্ছে...</p>
+<div class="header">📖 আল কুরআন</div>
+
+<div class="container" id="surah-list">
+    <div class="status">সূরা তালিকা লোড হচ্ছে...</div>
+</div>
+
+<div id="quran-popup" class="popup">
+
+    <div class="popup-header">
+        <span id="popup-title">সূরা</span>
+        <button class="close-btn" onclick="closeSurah()">✕</button>
     </div>
 
-    <!-- সুরা দেখার পপআপ -->
-    <div id="quran-popup" class="popup">
-        <div class="popup-header">
-            <span id="popup-title">সূরা</span>
-            <button class="close-btn" onclick="closeSurah()">✕</button>
+    <div class="audio-box" id="audio-container"></div>
+
+    <div id="verses-container">
+        <div class="status">আয়াত লোড হচ্ছে...</div>
+    </div>
+
+</div>
+
+<script>
+
+const API = "https://api.alquran.cloud/v1";
+
+document.addEventListener("deviceready", loadSurahs, false);
+
+if (!window.cordova) {
+    window.addEventListener("load", loadSurahs);
+}
+
+async function loadSurahs(){
+
+    const list = document.getElementById("surah-list");
+
+    list.innerHTML =
+        '<div class="status">সূরা তালিকা লোড হচ্ছে...</div>';
+
+    try{
+
+        const response =
+            await fetch(API + "/surah");
+
+        if(!response.ok){
+            throw new Error("Network error");
+        }
+
+        const result = await response.json();
+
+        const surahs = result.data;
+
+        let html = "";
+
+        surahs.forEach(function(surah){
+
+            html += `
+            <div class="surah-card"
+                 onclick="openSurah(${surah.number}, '${escapeText(surah.englishName)}')">
+
+                <div>
+                    <div class="surah-name">
+                        ${surah.number}. ${surah.englishName}
+                    </div>
+
+                    <div class="surah-info">
+                        ${surah.numberOfAyahs} টি আয়াত
+                    </div>
+                </div>
+
+                <div class="surah-arabic">
+                    ${surah.name}
+                </div>
+
+            </div>
+            `;
+        });
+
+        list.innerHTML = html;
+
+    }catch(error){
+
+        console.log(error);
+
+        list.innerHTML = `
+        <div class="error">
+            সূরা তালিকা লোড করা যাচ্ছে না।<br>
+            ইন্টারনেট সংযোগ পরীক্ষা করুন।
+            <br>
+            <button class="retry" onclick="loadSurahs()">
+                আবার চেষ্টা করুন
+            </button>
         </div>
-        <div id="audio-container" style="padding: 10px; background: #e2e8f0;"></div>
-        <div id="verses-container"></div>
-    </div>
+        `;
+    }
+}
 
-    <script>
-        // কুরআন API থেকে তথ্য নেওয়া
-        document.addEventListener('deviceready', loadSurahs, false);
-        if(!window.cordova) { loadSurahs(); }
+async function openSurah(id, name){
 
-        function loadSurahs() {
-            fetch('https://alquran.cloud')
-                .then(res => res.json())
-                .then(data => {
-                    let listHtml = '';
-                    data.data.forEach(surah => {
-                        listHtml += `
-                            <div class="surah-card" onclick="openSurah(${surah.number}, '${surah.englishName}')">
-                                <div>
-                                    <div class="surah-name">${surah.number}. ${surah.englishName}</div>
-                                    <small style="color:#777">${surah.numberOfAyahs} টি আয়াত</small>
-                                </div>
-                                <div class="surah-arabic">${surah.name}</div>
-                            </div>
-                        `;
-                    });
-                    document.getElementById('surah-list').innerHTML = listHtml;
-                });
+    document.getElementById("popup-title").innerText = name;
+
+    document.getElementById("quran-popup").style.display = "block";
+
+    document.getElementById("verses-container").innerHTML =
+        '<div class="status">আয়াতগুলো লোড হচ্ছে...</div>';
+
+    document.getElementById("audio-container").innerHTML = `
+        <audio controls class="audio-player"
+        src="https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/${id}.mp3">
+        </audio>
+    `;
+
+    try{
+
+        const response = await fetch(
+            API + "/surah/" + id + "/editions/quran-uthmani,bn.bengali"
+        );
+
+        if(!response.ok){
+            throw new Error("Ayah loading failed");
         }
 
-        function openSurah(id, name) {
-            document.getElementById('popup-title').innerText = name;
-            document.getElementById('verses-container').innerHTML = '<p style="text-align:center; padding:20px;">আয়াতগুলো লোড হচ্ছে...</p>';
-            document.getElementById('quran-popup').style.display = 'block';
+        const result = await response.json();
 
-            // অডিও প্লেয়ার যোগ করা (মিশারি রশিদ আলাফাসি)
-            let audioUrl = `https://islamic.network{id}.mp3`;
-            document.getElementById('audio-container').innerHTML = `<audio controls class="audio-player" src="${audioUrl}"></audio>`;
+        const arabic = result.data[0].ayahs;
+        const bangla = result.data[1].ayahs;
 
-            // আরবি আয়াত লোড
-            fetch(`https://alquran.cloud/${id}/editions/quran-simple,bn.bengali`)
-                .then(res => res.json())
-                .then(data => {
-                    let arabicVerses = data.data[0].ayahs;
-                    let banglaVerses = data.data[1].ayahs;
-                    let versesHtml = '';
+        let html = "";
 
-                    for(let i=0; i<arabicVerses.length; i++) {
-                        versesHtml += `
-                            <div class="verse-box">
-                                <div class="arabic-text">${arabicVerses[i].text} ﴿${arabicVerses[i].numberInSurah}﴾</div>
-                                <div class="bangla-text">${banglaVerses[i].text}</div>
-                            </div>
-                        `;
-                    }
-                    document.getElementById('verses-container').innerHTML = versesHtml;
-                });
+        for(let i=0; i<arabic.length; i++){
+
+            html += `
+            <div class="verse-box">
+
+                <div class="arabic-text">
+                    ${arabic[i].text}
+                    ﴿${arabic[i].numberInSurah}﴾
+                </div>
+
+                <div class="bangla-text">
+                    ${bangla[i].text}
+                </div>
+
+            </div>
+            `;
         }
 
-        function closeSurah() {
-            document.getElementById('quran-popup').style.display = 'none';
-            document.getElementById('audio-container').innerHTML = ''; // অডিও বন্ধ করা
-        }
-    </script>
+        document.getElementById("verses-container").innerHTML = html;
+
+    }catch(error){
+
+        console.log(error);
+
+        document.getElementById("verses-container").innerHTML = `
+        <div class="error">
+            আয়াত লোড করা যাচ্ছে না।<br>
+            ইন্টারনেট সংযোগ পরীক্ষা করুন।
+        </div>
+        `;
+    }
+}
+
+function closeSurah(){
+
+    document.getElementById("quran-popup").style.display = "none";
+
+    document.getElementById("audio-container").innerHTML = "";
+}
+
+function escapeText(text){
+
+    return text
+        .replace(/\\/g, "\\\\")
+        .replace(/'/g, "\\'");
+}
+
+</script>
+
 </body>
 </html>
