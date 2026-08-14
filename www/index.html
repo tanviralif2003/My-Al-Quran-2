@@ -2,302 +2,229 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>আল কুরআন</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#063d2e">
+<title>My Quran</title>
 <style>
-*{box-sizing:border-box}
-body{
-    margin:0;
-    font-family:Arial,sans-serif;
-    background:#f4f6f9;
-    color:#222;
+:root{
+  --bg:#063d2e; --bg2:#052f25; --panel:#0b4b39; --panel2:#0f5a43;
+  --gold:#e8b94f; --gold2:#f4d47a; --cream:#fff7df; --cream2:#f4e8c7;
+  --ink:#16352b; --muted:#b9cbbb; --line:rgba(232,185,79,.35);
+  --shadow:0 14px 35px rgba(0,0,0,.25);
 }
-.header{
-    background:#0f766e;
-    color:white;
-    text-align:center;
-    padding:18px;
-    font-size:24px;
-    font-weight:bold;
-}
-.container{padding:12px}
-.status{
-    text-align:center;
-    padding:20px;
-    color:#666;
-}
-.surah-card{
-    background:white;
-    padding:15px;
-    margin-bottom:10px;
-    border-radius:10px;
-    box-shadow:0 2px 5px rgba(0,0,0,.08);
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-}
-.surah-card:active{background:#e6fffb}
-.surah-name{
-    font-size:18px;
-    font-weight:bold;
-}
-.surah-info{
-    color:#777;
-    font-size:13px;
-    margin-top:5px;
-}
-.surah-arabic{
-    font-size:22px;
-    color:#0f766e;
-    font-weight:bold;
-}
-.popup{
-    display:none;
-    position:fixed;
-    inset:0;
-    background:white;
-    z-index:100;
-    overflow-y:auto;
-}
-.popup-header{
-    position:sticky;
-    top:0;
-    background:#0f766e;
-    color:white;
-    padding:14px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    font-size:20px;
-    z-index:10;
-}
-.close-btn{
-    background:none;
-    border:0;
-    color:white;
-    font-size:25px;
-}
-.audio-box{
-    padding:12px;
-    background:#e2e8f0;
-    position:sticky;
-    top:55px;
-    z-index:5;
-}
-.audio-player{width:100%}
-.verse-box{
-    padding:18px 15px;
-    border-bottom:1px solid #eee;
-}
-.arabic-text{
-    direction:rtl;
-    text-align:right;
-    font-size:25px;
-    line-height:2;
-    margin-bottom:12px;
-}
-.bangla-text{
-    font-size:17px;
-    line-height:1.8;
-    color:#555;
-}
-.error{
-    text-align:center;
-    padding:25px;
-    color:#b91c1c;
-}
-.retry{
-    background:#0f766e;
-    color:white;
-    border:0;
-    padding:10px 20px;
-    border-radius:7px;
-    margin-top:10px;
-}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--bg);color:#fff;font-family:Arial,"Noto Sans Bengali",sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh;max-width:720px;margin:auto;background:
+ radial-gradient(circle at 20% 10%,rgba(232,185,79,.08),transparent 28%),
+ radial-gradient(circle at 90% 25%,rgba(255,255,255,.04),transparent 25%),var(--bg)}
+.top{padding:18px 18px 10px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:48px;height:48px;border:2px solid var(--gold);border-radius:16px 16px 20px 20px;display:grid;place-items:center;color:var(--gold);font-size:25px;background:rgba(0,0,0,.12);box-shadow:0 0 0 4px rgba(232,185,79,.06)}
+.greet{font-size:17px;font-weight:700}.sub{font-size:12px;color:var(--gold2);margin-top:3px}
+.iconbtn{width:42px;height:42px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.05);color:var(--gold2);font-size:20px}
+.page{display:none;padding:8px 16px 105px}.page.active{display:block}
+.hero{margin-top:10px;border:1px solid var(--gold);border-radius:22px;padding:18px;background:
+ linear-gradient(135deg,rgba(0,0,0,.08),rgba(0,0,0,.28)),#0a4a38;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"۞";position:absolute;right:10px;bottom:-24px;color:rgba(232,185,79,.12);font-size:150px}
+.eyebrow{font-size:12px;color:var(--gold2);margin-bottom:7px}.hero h1{margin:0 0 5px;font-size:27px}.hero p{margin:0;color:#d6e1d7;font-size:13px}
+.progress{height:6px;background:rgba(255,255,255,.13);border-radius:10px;margin:18px 0 8px;overflow:hidden}.progress i{display:block;height:100%;width:25%;background:var(--gold);border-radius:10px}
+.row{display:flex;justify-content:space-between;align-items:center}.small{font-size:12px;color:#d1ddd3}
+.goldbtn{border:0;background:linear-gradient(#f4d47a,#dca83c);color:#17382b;padding:11px 18px;border-radius:13px;font-weight:700;margin-top:14px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:14px 0}
+.quick button{min-height:78px;border:1px solid rgba(232,185,79,.25);border-radius:16px;background:rgba(255,255,255,.045);color:#fff;padding:8px 4px}
+.quick b{display:block;font-size:23px;color:var(--gold2);margin-bottom:6px}.quick span{font-size:11px}
+.card{background:var(--cream);color:var(--ink);border-radius:20px;padding:17px;margin:12px 0;box-shadow:var(--shadow)}
+.card h3{margin:0 0 8px;font-size:15px}.ayah{font-family:serif;text-align:center;direction:rtl;font-size:28px;line-height:2;margin:12px 0}.translation{text-align:center;font-size:13px;line-height:1.6}.ref{text-align:center;color:#718277;font-size:11px;margin-top:8px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:16px 2px 9px}.section-title h2{font-size:18px;margin:0}.section-title button{border:0;background:none;color:var(--gold2);font-size:12px}
+.search{width:100%;padding:13px 15px;border:1px solid rgba(232,185,79,.4);border-radius:15px;background:var(--cream);color:var(--ink);outline:none}
+.tabs{display:flex;background:#0b4b39;border:1px solid var(--line);padding:3px;border-radius:18px;margin:12px 0}.tabs button{flex:1;border:0;background:transparent;color:#d8e4da;padding:9px;border-radius:14px;font-size:12px}.tabs button.active{background:#125d46;color:var(--gold2)}
+.list{background:var(--cream);border-radius:19px;overflow:hidden;color:var(--ink)}
+.surah{display:flex;align-items:center;gap:12px;padding:12px;border-bottom:1px solid #e7d9b7;min-height:68px}.surah:last-child{border:0}
+.num{width:34px;height:34px;display:grid;place-items:center;background:#07523d;color:var(--gold2);border:1px solid var(--gold);border-radius:50%;font-size:12px;font-weight:bold;flex:none}
+.surah-main{flex:1;min-width:0}.surah-main b{font-size:14px}.surah-main small{display:block;color:#6d7c72;margin-top:4px;font-size:10px}.arabic-name{font-family:serif;font-size:20px;direction:rtl}.chev{color:#789084}
+.reader{position:fixed;inset:0;background:var(--bg);z-index:100;display:none;overflow:auto}.reader.open{display:block}
+.reader-head{position:sticky;top:0;background:rgba(6,61,46,.97);backdrop-filter:blur(10px);z-index:3;border-bottom:1px solid var(--line);padding:14px 16px;display:flex;align-items:center;justify-content:space-between}.reader-title{text-align:center}.reader-title b{display:block}.reader-title small{color:var(--gold2)}
+.audio{position:sticky;top:69px;z-index:2;background:#073b2d;padding:9px 14px;border-bottom:1px solid rgba(232,185,79,.15)}audio{width:100%;height:36px}
+.verses{padding:0 12px 35px}.verse{background:var(--cream);color:var(--ink);margin:10px 0;border-radius:17px;padding:15px;border:1px solid #ead7aa}.verse .ar{direction:rtl;text-align:right;font-family:serif;font-size:25px;line-height:2.05}.verse .bn{font-size:14px;line-height:1.75;margin-top:10px;color:#40564b}.verse-actions{display:flex;justify-content:flex-end;margin-top:7px}.bookmark{border:0;background:none;color:#145b43;font-size:20px}
+.settings-item{display:flex;align-items:center;gap:12px;padding:15px 5px;border-bottom:1px solid rgba(232,185,79,.14)}.settings-item:last-child{border:0}.settings-item .ico{width:35px;text-align:center;color:var(--gold2);font-size:20px}.settings-item div{flex:1}.settings-item small{display:block;color:#94ae9d;margin-top:3px}.toggle{border:0;border-radius:20px;padding:7px 11px;background:#155e47;color:var(--gold2)}
+.empty{text-align:center;padding:35px;color:#6d7c72}
+.bottom{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(720px,100%);height:78px;background:rgba(3,40,30,.97);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);z-index:50;padding-bottom:env(safe-area-inset-bottom)}
+.bottom button{border:0;background:none;color:#b8cabe;font-size:10px}.bottom button b{display:block;font-size:22px;margin-bottom:4px;color:#b8cabe}.bottom button.active{color:var(--gold2)}.bottom button.active b{color:var(--gold2)}
+body.light{--bg:#f3ead2;--bg2:#efe2c0;--panel:#fff7df;--panel2:#f7edcf;--cream:#fffaf0;--ink:#18352b;--muted:#61736a}.light .app{background:var(--bg);color:var(--ink)}.light .top,.light .page{color:var(--ink)}.light .hero{background:#0a4a38;color:#fff}.light .quick button{background:#fff8e9;color:#18352b}.light .bottom{background:rgba(255,250,238,.97);color:#18352b}.light .bottom button{color:#5b6b63}.light .card{box-shadow:0 8px 25px rgba(65,53,25,.12)}
+@media(min-width:600px){.page{padding-left:24px;padding-right:24px}.top{padding-left:24px;padding-right:24px}}
 </style>
 </head>
-
 <body>
+<div class="app">
+<header class="top">
+  <div class="brand"><div class="logo">☪</div><div><div class="greet">Assalamu Alaikum 👋</div><div class="sub">Let's read the Holy Quran</div></div></div>
+  <button class="iconbtn" onclick="showPage('settings')">⚙</button>
+</header>
 
-<div class="header">📖 আল কুরআন</div>
+<main id="home" class="page active">
+  <section class="hero">
+    <div class="eyebrow">Continue Reading</div><h1 id="continue-name">Al-Kahf</h1>
+    <p id="continue-meta">Surah 18 • Ayah 1</p>
+    <div class="progress"><i id="continue-progress"></i></div>
+    <div class="row"><span class="small" id="continue-percent">25%</span><button class="goldbtn" onclick="continueReading()">Continue ▶</button></div>
+  </section>
+  <div class="quick">
+    <button onclick="showPage('quran')"><b>📖</b><span>Surah List</span></button>
+    <button onclick="showPage('bookmarks')"><b>🔖</b><span>Bookmarks</span></button>
+    <button onclick="showPage('search')"><b>⌕</b><span>Search</span></button>
+    <button onclick="continueReading()"><b>◷</b><span>Last Read</span></button>
+  </div>
+  <section class="card">
+    <div class="row"><h3>Daily Verse</h3><span>✣</span></div>
+    <div class="ayah">إِنَّ مَعَ الْعُسْرِ يُسْرًا</div>
+    <div class="translation">Indeed, with hardship [will be] ease.</div><div class="ref">Al-Inshirah (94:6)</div>
+  </section>
+  <section class="card">
+    <h3>🕌 Prayer & Qibla</h3>
+    <div id="prayer-location" style="font-size:12px;color:#718277">Location দিলে নামাজের সময় দেখা যাবে</div>
+    <div id="next-prayer" style="font-size:13px;line-height:1.7;margin-top:8px">সময় লোড করতে নিচের বাটন চাপুন।</div>
+    <button class="goldbtn" onclick="loadPrayerTimes()">Update Prayer Times</button>
+    <button class="goldbtn" onclick="startQibla()" style="margin-left:5px">🕋 Qibla</button>
+    <div id="qibla-result" style="font-size:12px;margin-top:9px"></div>
+  </section>
+</main>
 
-<div class="container" id="surah-list">
-    <div class="status">সূরা তালিকা লোড হচ্ছে...</div>
+<main id="quran" class="page">
+  <div class="section-title"><h2>Surah List</h2><span class="small">114 Surahs</span></div>
+  <input id="surah-search" class="search" placeholder="🔍 Search Surah..." oninput="filterSurahs(this.value)">
+  <div class="tabs"><button class="active">All Surahs</button><button onclick="alert('Juz view will be added next.')">Juz</button></div>
+  <div id="surah-list" class="list"><div class="empty">সূরা তালিকা লোড হচ্ছে...</div></div>
+</main>
+
+<main id="search" class="page">
+  <div class="section-title"><h2>Search Quran</h2></div>
+  <input id="global-search" class="search" placeholder="🔍 Search by Surah name..." oninput="filterSurahs(this.value)">
+  <div class="tabs"><button class="active">All</button><button>Surah</button><button>Ayah</button></div>
+  <div id="search-results"></div>
+</main>
+
+<main id="bookmarks" class="page">
+  <div class="section-title"><h2>Bookmarks</h2><span class="small" id="bookmark-count">0 Ayahs</span></div>
+  <div id="bookmark-list" class="list"><div class="empty">কোনো Bookmark নেই ❤️</div></div>
+</main>
+
+<main id="settings" class="page">
+  <div class="section-title"><h2>Settings</h2></div>
+  <section class="card">
+    <div class="settings-item"><div class="ico">☼</div><div>Theme<small id="theme-label">Dark</small></div><button class="toggle" onclick="toggleTheme()">Change</button></div>
+    <div class="settings-item"><div class="ico">A</div><div>Arabic Text Size<small id="font-label">25px</small></div><button class="toggle" onclick="changeFont(-2)">A−</button><button class="toggle" onclick="changeFont(2)">A+</button></div>
+    <div class="settings-item"><div class="ico">🔊</div><div>Reciter<small>Mishary Rashid Alafasy</small></div></div>
+    <div class="settings-item"><div class="ico">🌐</div><div>Translation<small>বাংলা</small></div></div>
+    <div class="settings-item"><div class="ico">ℹ</div><div>About My Quran<small>Offline-ready Quran reader UI</small></div></div>
+  </section>
+</main>
+
+<nav class="bottom">
+  <button id="nav-home" class="active" onclick="showPage('home')"><b>⌂</b>Home</button>
+  <button id="nav-quran" onclick="showPage('quran')"><b>▣</b>Quran</button>
+  <button id="nav-bookmarks" onclick="showPage('bookmarks')"><b>🔖</b>Bookmarks</button>
+  <button id="nav-settings" onclick="showPage('settings')"><b>⚙</b>Settings</button>
+</nav>
 </div>
 
-<div id="quran-popup" class="popup">
-
-    <div class="popup-header">
-        <span id="popup-title">সূরা</span>
-        <button class="close-btn" onclick="closeSurah()">✕</button>
-    </div>
-
-    <div class="audio-box" id="audio-container"></div>
-
-    <div id="verses-container">
-        <div class="status">আয়াত লোড হচ্ছে...</div>
-    </div>
-
+<div id="reader" class="reader">
+  <div class="reader-head"><button class="iconbtn" onclick="closeReader()">‹</button><div class="reader-title"><b id="reader-title">Surah</b><small id="reader-subtitle"></small></div><button class="iconbtn" onclick="toggleTheme()">☼</button></div>
+  <div class="audio"><audio id="audio-player" controls></audio></div>
+  <div id="verses" class="verses"><div class="empty">আয়াত লোড হচ্ছে...</div></div>
 </div>
 
 <script>
+const API="https://api.alquran.cloud/v1";
+let surahs=[];
+let quranBookmarks=JSON.parse(localStorage.getItem("quranBookmarks")||"[]");
+let fontSize=Number(localStorage.getItem("quranFontSize")||25);
 
-const API = "https://api.alquran.cloud/v1";
-
-document.addEventListener("deviceready", loadSurahs, false);
-
-if (!window.cordova) {
-    window.addEventListener("load", loadSurahs);
+document.addEventListener("DOMContentLoaded",()=>{
+  if(localStorage.getItem("quranTheme")==="light") document.body.classList.add("light");
+  updateFontLabel(); loadSurahs(); renderBookmarks();
+});
+function showPage(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelectorAll(".bottom button").forEach(b=>b.classList.remove("active"));
+  const n=document.getElementById("nav-"+id); if(n)n.classList.add("active");
+  if(id==="bookmarks")renderBookmarks();
+  window.scrollTo(0,0);
 }
-
 async function loadSurahs(){
-
-    const list = document.getElementById("surah-list");
-
-    list.innerHTML =
-        '<div class="status">সূরা তালিকা লোড হচ্ছে...</div>';
-
-    try{
-
-        const response =
-            await fetch(API + "/surah");
-
-        if(!response.ok){
-            throw new Error("Network error");
-        }
-
-        const result = await response.json();
-
-        const surahs = result.data;
-
-        let html = "";
-
-        surahs.forEach(function(surah){
-
-            html += `
-            <div class="surah-card"
-                 onclick="openSurah(${surah.number}, '${escapeText(surah.englishName)}')">
-
-                <div>
-                    <div class="surah-name">
-                        ${surah.number}. ${surah.englishName}
-                    </div>
-
-                    <div class="surah-info">
-                        ${surah.numberOfAyahs} টি আয়াত
-                    </div>
-                </div>
-
-                <div class="surah-arabic">
-                    ${surah.name}
-                </div>
-
-            </div>
-            `;
-        });
-
-        list.innerHTML = html;
-
-    }catch(error){
-
-        console.log(error);
-
-        list.innerHTML = `
-        <div class="error">
-            সূরা তালিকা লোড করা যাচ্ছে না।<br>
-            ইন্টারনেট সংযোগ পরীক্ষা করুন।
-            <br>
-            <button class="retry" onclick="loadSurahs()">
-                আবার চেষ্টা করুন
-            </button>
-        </div>
-        `;
-    }
+ const list=document.getElementById("surah-list");
+ try{
+  const r=await fetch(API+"/surah"); if(!r.ok)throw Error("Network");
+  surahs=(await r.json()).data; renderSurahs(surahs);
+ }catch(e){list.innerHTML='<div class="empty">সূরা তালিকা লোড করা যাচ্ছে না।<br>ইন্টারনেট সংযোগ পরীক্ষা করুন।<br><button class="goldbtn" onclick="loadSurahs()">আবার চেষ্টা করুন</button></div>'}
 }
-
-async function openSurah(id, name){
-
-    document.getElementById("popup-title").innerText = name;
-
-    document.getElementById("quran-popup").style.display = "block";
-
-    document.getElementById("verses-container").innerHTML =
-        '<div class="status">আয়াতগুলো লোড হচ্ছে...</div>';
-
-    document.getElementById("audio-container").innerHTML = `
-        <audio controls class="audio-player"
-        src="https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/${id}.mp3">
-        </audio>
-    `;
-
-    try{
-
-        const response = await fetch(
-            API + "/surah/" + id + "/editions/quran-uthmani,bn.bengali"
-        );
-
-        if(!response.ok){
-            throw new Error("Ayah loading failed");
-        }
-
-        const result = await response.json();
-
-        const arabic = result.data[0].ayahs;
-        const bangla = result.data[1].ayahs;
-
-        let html = "";
-
-        for(let i=0; i<arabic.length; i++){
-
-            html += `
-            <div class="verse-box">
-
-                <div class="arabic-text">
-                    ${arabic[i].text}
-                    ﴿${arabic[i].numberInSurah}﴾
-                </div>
-
-                <div class="bangla-text">
-                    ${bangla[i].text}
-                </div>
-
-            </div>
-            `;
-        }
-
-        document.getElementById("verses-container").innerHTML = html;
-
-    }catch(error){
-
-        console.log(error);
-
-        document.getElementById("verses-container").innerHTML = `
-        <div class="error">
-            আয়াত লোড করা যাচ্ছে না।<br>
-            ইন্টারনেট সংযোগ পরীক্ষা করুন।
-        </div>
-        `;
-    }
+function renderSurahs(data){
+ const html=data.map(s=>`<div class="surah" data-name="${(s.englishName+" "+s.name).toLowerCase()}" onclick="openSurah(${s.number},'${escapeText(s.englishName)}')">
+  <div class="num">${s.number}</div><div class="surah-main"><b>${s.englishName}</b><small>${s.englishNameTranslation||""} • ${s.numberOfAyahs} Ayahs</small></div>
+  <div class="arabic-name">${s.name}</div><span class="chev">›</span></div>`).join("");
+ document.getElementById("surah-list").innerHTML=html;
 }
-
-function closeSurah(){
-
-    document.getElementById("quran-popup").style.display = "none";
-
-    document.getElementById("audio-container").innerHTML = "";
+function filterSurahs(q){
+ q=q.toLowerCase().trim(); const data=surahs.filter(s=>(s.englishName+" "+s.name+" "+(s.englishNameTranslation||"")).toLowerCase().includes(q));
+ renderSurahs(data);
+ const sr=document.getElementById("search-results");
+ if(sr) sr.innerHTML=q?`<div class="section-title"><h2>Results</h2><span class="small">${data.length} Surahs</span></div>`+data.slice(0,20).map(s=>`<div class="card" onclick="openSurah(${s.number},'${escapeText(s.englishName)}')"><b>${s.number}. ${s.englishName}</b><div style="direction:rtl;font-family:serif;font-size:22px;margin-top:7px">${s.name}</div></div>`).join(""):'<div class="empty">Surah name লিখে খুঁজুন।</div>';
 }
-
-function escapeText(text){
-
-    return text
-        .replace(/\\/g, "\\\\")
-        .replace(/'/g, "\\'");
+async function openSurah(id,name){
+ document.getElementById("reader").classList.add("open");
+ document.getElementById("reader-title").textContent=name;
+ document.getElementById("reader-subtitle").textContent="Loading...";
+ document.getElementById("verses").innerHTML='<div class="empty">আয়াতগুলো লোড হচ্ছে...</div>';
+ const audio=document.getElementById("audio-player");
+ audio.src=`https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/${id}.mp3`;
+ try{
+  const r=await fetch(API+"/surah/"+id+"/editions/quran-uthmani,bn.bengali"); if(!r.ok)throw Error("load");
+  const d=(await r.json()).data, ar=d[0].ayahs,bn=d[1].ayahs;
+  document.getElementById("reader-subtitle").textContent=`${ar.length} Ayahs`;
+  document.getElementById("verses").innerHTML=ar.map((a,i)=>`<article class="verse">
+   <div class="ar" style="font-size:${fontSize}px">${a.text} ﴿${a.numberInSurah}﴾</div>
+   <div class="bn">${bn[i]?.text||""}</div>
+   <div class="verse-actions"><button class="bookmark" onclick="toggleBookmark(event,${id},'${escapeAttr(name)}',${a.numberInSurah},decodeURIComponent('${encodeURIComponent("${a.text}")}'))">${isBookmarked(id,a.numberInSurah)?"🔖":"☆"}</button></div>
+  </article>`).join("");
+  localStorage.setItem("quranLastReading",JSON.stringify({surah:id,ayah:1,name:name}));
+ }catch(e){document.getElementById("verses").innerHTML='<div class="empty">আয়াত লোড করা যাচ্ছে না। ইন্টারনেট পরীক্ষা করুন।</div>'}
 }
+function closeReader(){document.getElementById("reader").classList.remove("open");document.getElementById("audio-player").pause()}
+function toggleBookmark(ev,id,surah,ayah,text){ev.stopPropagation();let i=quranBookmarks.findIndex(x=>String(x.id)===String(id)&&String(x.ayah)===String(ayah));if(i>=0)quranBookmarks.splice(i,1);else quranBookmarks.push({id,surah,ayah,text});localStorage.setItem("quranBookmarks",JSON.stringify(quranBookmarks));renderBookmarks();ev.target.textContent=i>=0?"☆":"🔖"}
+function isBookmarked(id,ayah){return quranBookmarks.some(x=>String(x.id)===String(id)&&String(x.ayah)===String(ayah))}
+function renderBookmarks(){
+ const box=document.getElementById("bookmark-list");document.getElementById("bookmark-count").textContent=quranBookmarks.length+" Ayahs";
+ if(!quranBookmarks.length){box.innerHTML='<div class="empty">কোনো Bookmark নেই ❤️</div>';return}
+ box.innerHTML=quranBookmarks.map((x,i)=>`<div class="surah"><div class="num">${i+1}</div><div class="surah-main"><b>${x.surah} • Ayah ${x.ayah}</b><small>${String(x.text).slice(0,90)}...</small></div><button class="bookmark" onclick="removeBookmark(${i})">🔖</button></div>`).join("");
+}
+function removeBookmark(i){quranBookmarks.splice(i,1);localStorage.setItem("quranBookmarks",JSON.stringify(quranBookmarks));renderBookmarks()}
+function continueReading(){const x=JSON.parse(localStorage.getItem("quranLastReading")||"null");if(x)openSurah(x.surah,x.name||"Quran");else openSurah(18,"Al-Kahf")}
+function toggleTheme(){document.body.classList.toggle("light");localStorage.setItem("quranTheme",document.body.classList.contains("light")?"light":"dark");document.getElementById("theme-label").textContent=document.body.classList.contains("light")?"Light":"Dark"}
+function toggleDark(){toggleTheme()}
+function changeFont(n){fontSize=Math.max(18,Math.min(42,fontSize+n));localStorage.setItem("quranFontSize",fontSize);document.querySelectorAll(".ar").forEach(x=>x.style.fontSize=fontSize+"px");updateFontLabel()}
+function updateFontLabel(){const x=document.getElementById("font-label");if(x)x.textContent=fontSize+"px"}
+function escapeText(s){return String(s).replace(/\\/g,"\\\\").replace(/'/g,"\\'")}
+function escapeAttr(s){return String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
 
+window.loadPrayerTimes=function(){
+ const loc=document.getElementById("prayer-location"),box=document.getElementById("next-prayer");loc.textContent="📍 Location নেওয়া হচ্ছে...";
+ if(!navigator.geolocation){loc.textContent="Location পাওয়া যাচ্ছে না";return}
+ navigator.geolocation.getCurrentPosition(p=>{
+  const lat=p.coords.latitude,lon=p.coords.longitude;loc.textContent=`📍 ${lat.toFixed(3)}, ${lon.toFixed(3)}`;
+  const d=new Date(),date=String(d.getDate()).padStart(2,"0")+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+d.getFullYear();
+  fetch(`https://api.aladhan.com/v1/timings/${date}?latitude=${lat}&longitude=${lon}&method=2`).then(r=>r.json()).then(x=>{let t=x.data.timings;box.innerHTML=`🌅 Fajr: ${t.Fajr}<br>☀️ Dhuhr: ${t.Dhuhr}<br>🌇 Asr: ${t.Asr}<br>🌆 Maghrib: ${t.Maghrib}<br>🌙 Isha: ${t.Isha}`}).catch(()=>box.textContent="নামাজের সময় পাওয়া যায়নি।")
+ },()=>{loc.textContent="⚠️ Location permission প্রয়োজন।"})
+};
+window.startQibla=function(){
+ const box=document.getElementById("qibla-result");box.textContent="📍 Location নেওয়া হচ্ছে...";
+ navigator.geolocation.getCurrentPosition(p=>{
+  const lat1=p.coords.latitude*Math.PI/180,lat2=21.422487*Math.PI/180,dl=(21.422206-p.coords.longitude)*Math.PI/180;
+  const y=Math.sin(dl)*Math.cos(lat2),x=Math.cos(lat1)*Math.sin(lat2)-Math.sin(lat1)*Math.cos(lat2)*Math.cos(dl);
+  const b=(Math.atan2(y,x)*180/Math.PI+360)%360;box.innerHTML=`🕋 Qibla direction: <b>${Math.round(b)}°</b>`;
+ },()=>box.textContent="⚠️ Qibla-এর জন্য Location permission প্রয়োজন।")
+};
 </script>
-
-<script src="js/features.js"></script>
-<script src="js/home-qibla.js"></script>
 </body>
 </html>
