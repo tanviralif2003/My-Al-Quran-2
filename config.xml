@@ -1,14 +1,24 @@
 <?xml version='1.0' encoding='utf-8'?>
-<widget id="com.mymuslim.quran" version="1.0.0" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
+<widget id="com.mymuslim.quran" version="1.0.0"
+    xmlns="http://www.w3.org/ns/widgets"
+    xmlns:cdv="http://cordova.apache.org/ns/1.0"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
     <name>QuranApp</name>
+
     <description>
-        A sample Apache Cordova application that responds to the deviceready event.
+        Quran app with Bengali translation, prayer times and Qibla.
     </description>
+
     <author email="dev@cordova.apache.org" href="https://cordova.apache.org">
-        Apache Cordova Team
+        QuranApp
     </author>
+
     <content src="index.html" />
+
     <allow-intent href="http://*/*" />
     <allow-intent href="https://*/*" />
+
     <icon src="res/icon/app-icon.png" />
+
 </widget>
